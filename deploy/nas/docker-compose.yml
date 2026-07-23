@@ -1,0 +1,48 @@
+name: dataset-studio
+
+services:
+  backend:
+    build:
+      dockerfile: deploy/nas/Dockerfile.backend
+      network: host
+    restart: unless-stopped
+    user: "0:0"
+    environment:
+      DATASET_STUDIO_DATA_ROOT: /data
+      DATASET_STUDIO_USERS_FILE: /state/users.json
+      DATASET_STUDIO_SECRET_KEY_FILE: /state/secret.txt
+      PRELABEL_API_KEY_FILE: /state/prelabel-api-key.txt
+      PRELABEL_BASE_URL: https://api.siliconflow.cn/v1
+      PRELABEL_MODEL_ID: Qwen/Qwen3-VL-30B-A3B-Instruct
+      PRELABEL_MAX_FRAMES: "8"
+      MODELSCOPE_CACHE: /state/model_cache
+      TZ: Asia/Shanghai
+    volumes:
+      - type: bind
+        source: dataset_data
+        target: /data
+      - type: bind
+        source: PRIVATE-STATE
+        target: /state
+    expose:
+      - "8000"
+    networks:
+      - app
+    stop_grace_period: 30s
+
+  web:
+    build:
+
+      dockerfile: deploy/nas/Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "0.0.0.0:8443:443"
+    networks:
+      - app
+
+networks:
+  app:
+    driver: bridge

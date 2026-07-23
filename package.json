@@ -1,0 +1,22 @@
+{
+  "name": "bangboo-dataset-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "backend": "python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000",
+    "backend:dev": "python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload --reload-dir backend --reload-dir annotation",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.3.0"
+  }
+}

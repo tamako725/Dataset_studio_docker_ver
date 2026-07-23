@@ -1,0 +1,21 @@
+{
+  "provider": "siliconflow",
+  "workspace_name": "CHANGE_ME",
+  "workspace_id": "CHANGE_ME",
+  "api_host": "CHANGE_ME",
+  "openai_compatible_base_url": "https://api.siliconflow.cn/v1",
+  "dashscope_base_url": "",
+  "api_key": "",
+  "model_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+  "inference_mode": "openai_compatible",
+  "request": {
+    "trust_environment_proxy": false,
+    "timeout_seconds": 120,
+    "temperature": 0.1,
+    "max_tokens": 2000
+  },
+  "video": {
+    "max_frames_per_video": 12,
+    "frame_interval_seconds": 1.0
+  }
+}

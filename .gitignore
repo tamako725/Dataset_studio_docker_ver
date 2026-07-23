@@ -1,0 +1,62 @@
+# Dependencies and generated frontend output
+node_modules/
+dist/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime and tools
+.local-runtime/
+.local-tools/
+*.log
+*.pid
+
+# Business data: retain only an empty directory marker
+dataset_data/*
+!dataset_data/.gitkeep
+
+# Authentication state, user records and runtime secrets
+PRIVATE-STATE/*
+!PRIVATE-STATE/.gitkeep
+users.json
+
+# Model/provider credentials
+annotation/prelabel_config.json
+annotation/tools/model_cache/
+model_cache/
+
+# Deployment-specific TLS material
+deploy/nas/certs/*
+!deploy/nas/certs/README.md
+
+# Environment files
+.env
+.env.*
+!.env.example
+env.local
+
+# Legacy package files whose leading dot was stripped
+dockerignore
+env.example
+
+# Local releases, archives and QA artifacts
+release/
+deploy/nas/release/
+qa-*.png
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
